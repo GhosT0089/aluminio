@@ -130,6 +130,40 @@
   .mini-topo button{padding:8px 12px;border-radius:10px;font-size:.85rem}
   #miniFrame{flex:1;width:100%;border:0;background:#fff}
   .mini-aviso{padding:8px 12px;color:#9be9ff;font-size:.85rem;background:#0d0620}
+
+  /* ===== carrossel reflexivo inovador ===== */
+  .trilho{perspective:900px;padding-bottom:34px;
+    -webkit-box-reflect:below -18px linear-gradient(transparent 62%,rgba(255,255,255,.28))}
+  .cartao{transform-style:preserve-3d;will-change:transform;
+    animation:entra .7s ease both,flutua 4.2s ease-in-out infinite}
+  .cartao::after{content:"";position:absolute;top:-30%;bottom:-30%;width:34%;left:-45%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);
+    transform:skewX(-20deg);animation:varre 4.8s ease-in-out infinite}
+  @keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -5px}}
+  @keyframes varre{0%,60%{left:-45%}90%,100%{left:120%}}
+  .cartao:active{animation:cliqueNeon .45s ease}
+  @keyframes cliqueNeon{0%{transform:scale(1)}35%{transform:scale(1.16) rotateY(14deg)}
+    70%{transform:scale(.96) rotateY(-8deg)}100%{transform:scale(1.05)}}
+  /* destaques cyberpunk */
+  .destaque .foto{font-family:"Courier New",monospace;font-size:2.6rem;color:#00f6ff;
+    text-shadow:0 0 14px #00f6ff,2px 2px 0 #ff00c8;
+    background-image:repeating-linear-gradient(0deg,transparent 0 4px,rgba(0,255,255,.22) 4px 5px),
+                     linear-gradient(140deg,#160a33,#05020f)!important}
+  .destaque small{font-family:"Courier New",monospace;color:#ffe600;letter-spacing:.14em}
+  .destaque b{font-family:"Courier New",monospace;color:#d8fbff}
+  .destaque:active{animation:glitch .45s steps(2) both}
+  @keyframes glitch{0%{transform:translate(0)}25%{transform:translate(-4px,2px) skewX(-4deg);
+    filter:hue-rotate(90deg)}50%{transform:translate(4px,-2px) skewX(4deg)}
+    75%{transform:translate(-2px,0);filter:hue-rotate(-60deg)}100%{transform:scale(1.03)}}
+  /* adicionar link */
+  #addLink{margin-top:2px;padding:10px 16px;border-radius:12px;font-size:.95rem}
+  #formAdd{display:none;gap:8px;margin-top:10px;position:relative;z-index:2}
+  #formAdd.on{display:grid}
+  #formAdd input{border:1px solid rgba(0,255,255,.7);border-radius:12px;padding:12px 14px;
+    font:inherit;background:#0a0618;color:#d8fbff;outline:none}
+  #formAdd label{color:#9be9ff;font-weight:800;font-size:.9rem}
+  .excluir{position:absolute;top:6px;right:6px;z-index:3;width:26px;height:26px;padding:0;
+    border-radius:50%;background:rgba(0,0,0,.65);color:#ff5c8a;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -141,6 +175,17 @@
     <p class="sub">Notícias · entretenimento · vídeos · redes sociais</p>
     <p class="cat">▶ Deslize para ver mais</p>
     <div class="trilho" id="trilho"></div>
+    <button id="addLink" type="button">＋ Adicionar link</button>
+    <form id="formAdd">
+      <input id="novoNome" placeholder="Nome do site" required>
+      <input id="novoUrl" placeholder="Endereço (ex.: exemplo.com)" required inputmode="url">
+      <input id="novaCat" placeholder="Categoria (ex.: Social)">
+      <label>Logo do link (imagem anexada)
+        <input id="novaLogo" type="file" accept="image/*">
+      </label>
+      <button type="submit">Salvar no carrossel</button>
+    </form>
+
   </section>
 
   <!-- AMARELO: destaques estilo Edge -->
@@ -160,11 +205,6 @@
 
   <!-- VERMELHO: adicionar a tela inicial -->
   <section class="placa" aria-label="Instalar">
-    <form class="busca-google" style="margin-top:0" action="https://www.google.com/search" method="get" data-mini="1">
-      <input type="hidden" name="tbm" value="isch">
-      <input type="search" name="q" placeholder="Pesquisar imagens no Google" aria-label="Pesquisar imagens no Google" autocomplete="off" enterkeyhint="search">
-      <button type="submit"><span class="g"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="v">l</span><span class="r">e</span></span></button>
-    </form>
     <button id="instalar" type="button">Adicionar à tela inicial</button>
     <p class="dica" id="dica">Instale como aplicativo na tela inicial.</p>
   </section>
@@ -209,12 +249,12 @@
   }).join('');
 
   var DESTAQUES = [
-    ["Brasil","📰","Principais notícias do Brasil agora","https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRFZxYUdjU0FtdHZHQUFQAQ?hl=pt-BR&gl=BR&ceid=BR:pt-419","linear-gradient(140deg,#009c3b,#002776)"],
-    ["Uberlândia","🏙️","O que está acontecendo em Uberlândia","https://www.google.com/search?tbm=nws&q=Uberl%C3%A2ndia","linear-gradient(140deg,#0f6cbd,#083a66)"],
-    ["Economia","💰","Dólar, ouro e petróleo hoje","https://www.google.com/search?tbm=nws&q=d%C3%B3lar+ouro+petr%C3%B3leo+hoje","linear-gradient(140deg,#b8860b,#5c4300)"],
-    ["Esporte","⚽","Futebol: jogos e resultados","https://www.google.com/search?tbm=nws&q=futebol+hoje","linear-gradient(140deg,#0a7a42,#04331b)"],
-    ["Tecnologia","🤖","Inteligência artificial e tecnologia","https://www.google.com/search?tbm=nws&q=intelig%C3%AAncia+artificial","linear-gradient(140deg,#6d28d9,#2a0a5e)"],
-    ["Mundo","🌎","EUA, Rússia e China em destaque","https://www.google.com/search?tbm=nws&q=EUA+R%C3%BAssia+China","linear-gradient(140deg,#b91c1c,#450a0a)"]
+    ["BRASIL//AGORA","⬢","Feed principal do país em tempo real","https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRFZxYUdjU0FtdHZHQUFQAQ?hl=pt-BR&gl=BR&ceid=BR:pt-419","linear-gradient(140deg,#009c3b,#002776)"],
+    ["UDI//LOCAL","⬣","Sinais da cidade: Uberlândia agora","https://www.google.com/search?tbm=nws&q=Uberl%C3%A2ndia","linear-gradient(140deg,#0f6cbd,#083a66)"],
+    ["OURO//ÓLEO","◆","Dólar, ouro e petróleo no radar","https://www.google.com/search?tbm=nws&q=d%C3%B3lar+ouro+petr%C3%B3leo+hoje","linear-gradient(140deg,#b8860b,#5c4300)"],
+    ["ARENA//GG","⬟","Futebol e games: placar ao vivo","https://www.google.com/search?tbm=nws&q=futebol+hoje","linear-gradient(140deg,#0a7a42,#04331b)"],
+    ["IA//FUTURO","⬡","Inteligência artificial e tecnologia","https://www.google.com/search?tbm=nws&q=intelig%C3%AAncia+artificial","linear-gradient(140deg,#6d28d9,#2a0a5e)"],
+    ["MUNDO//WAR","⬢","EUA, Rússia e China em destaque","https://www.google.com/search?tbm=nws&q=EUA+R%C3%BAssia+China","linear-gradient(140deg,#b91c1c,#450a0a)"]
   ];
   document.getElementById('destaques').innerHTML = DESTAQUES.map(function(d,i){
     return '<a class="destaque" style="animation-delay:'+(i*0.09)+'s" href="'+d[3]+'" data-mini="1">'
@@ -251,6 +291,66 @@
     }
   });
 
+
+  /* links do usuario com logo anexada (salvos no aparelho) */
+  var CHAVE='neonLinksUsuario';
+  function linksUsuario(){ try{return JSON.parse(localStorage.getItem(CHAVE)||'[]')}catch(e){return[]} }
+  function desenharUsuario(){
+    document.querySelectorAll('.cartao.usuario').forEach(function(el){el.remove()});
+    linksUsuario().forEach(function(l,i){
+      var a=document.createElement('a');
+      a.className='cartao usuario'; a.href=l.url; a.setAttribute('data-mini','1');
+      a.style.background='linear-gradient(150deg,#3b0066,#00c8ff)';
+      a.innerHTML='<img alt="Logo '+l.nome+'" src="'+l.logo+'"><b>'+l.nome+'</b><small>'+(l.cat||'Meu link')+'</small>'
+        +'<button class="excluir" type="button" aria-label="Excluir">✕</button>';
+      a.querySelector('.excluir').addEventListener('click',function(e){
+        e.preventDefault(); e.stopPropagation();
+        var lista=linksUsuario(); lista.splice(i,1);
+        localStorage.setItem(CHAVE,JSON.stringify(lista)); desenharUsuario();
+      });
+      document.getElementById('trilho').appendChild(a);
+    });
+  }
+  desenharUsuario();
+  document.getElementById('addLink').addEventListener('click',function(){
+    document.getElementById('formAdd').classList.toggle('on');
+  });
+  document.getElementById('formAdd').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=document.getElementById('novoNome').value.trim();
+    var url=document.getElementById('novoUrl').value.trim();
+    var cat=document.getElementById('novaCat').value.trim();
+    if(!/^https?:\/\//i.test(url)) url='https://'+url;
+    var arquivo=document.getElementById('novaLogo').files[0];
+    function salvar(logo){
+      var lista=linksUsuario(); lista.push({nome:nome,url:url,cat:cat,logo:logo});
+      localStorage.setItem(CHAVE,JSON.stringify(lista)); desenharUsuario();
+      e.target.reset(); e.target.classList.remove('on');
+      document.getElementById('trilho').scrollTo({left:99999,behavior:'smooth'});
+    }
+    if(arquivo){
+      var leitor=new FileReader();
+      leitor.onload=function(){ salvar(leitor.result); };
+      leitor.readAsDataURL(arquivo);
+    } else {
+      var dominio=url.replace(/^https?:\/\//i,'').split('/')[0];
+      salvar('https://www.google.com/s2/favicons?domain='+dominio+'&sz=128');
+    }
+  });
+  /* carrossel anda sozinho e pausa no toque */
+  (function(){
+    var t=document.getElementById('trilho'), pausado=false;
+    ['touchstart','pointerdown'].forEach(function(ev){
+      t.addEventListener(ev,function(){pausado=true},{passive:true});});
+    ['touchend','pointerup'].forEach(function(ev){
+      t.addEventListener(ev,function(){setTimeout(function(){pausado=false},3500)},{passive:true});});
+    setInterval(function(){
+      if(pausado||document.hidden) return;
+      t.scrollBy({left:116,behavior:'smooth'});
+      if(t.scrollLeft+t.clientWidth>=t.scrollWidth-10)
+        setTimeout(function(){t.scrollTo({left:0,behavior:'smooth'})},900);
+    },3200);
+  })();
   var mini=document.getElementById('mini'), frame=document.getElementById('miniFrame'),
       titulo=document.getElementById('miniTitulo'), urlAtual='';
   function abrirMini(url,nome){
