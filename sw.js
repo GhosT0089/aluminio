@@ -1,4 +1,4 @@
-const CACHE = 'aluminio-v1';
+const CACHE = 'aluminio-v2';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)));

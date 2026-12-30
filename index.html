@@ -25,10 +25,10 @@
   /* layout 3x1: tres blocos empilhados ocupando a tela util do navegador */
   .app{
     height:100dvh;max-width:560px;margin:0 auto;padding:12px;
-    display:grid;grid-template-rows:auto 1fr auto;gap:12px;
+    display:grid;grid-template-rows:auto 1fr auto;gap:10px;
   }
   .placa{
-    position:relative;border-radius:22px;padding:20px;overflow:hidden;
+    position:relative;border-radius:22px;padding:16px;overflow:hidden;
     background:linear-gradient(145deg,#f4f6f8,#ccd2da 55%,#b7bfca);
     border:1px solid rgba(255,255,255,.75);
     box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(70,80,95,.35),
@@ -51,7 +51,7 @@
   h1{margin:0;font-size:2.1rem;letter-spacing:.14em;text-transform:uppercase;
      color:#3a414c;text-shadow:0 1px 0 #fff}
   .sub{margin:4px 0 0;color:#5a6370;font-weight:600}
-  .relogio{font-size:3.4rem;font-weight:800;letter-spacing:.04em;color:#2c333e;
+  .relogio{font-size:2.7rem;font-weight:800;letter-spacing:.04em;color:#2c333e;
            text-shadow:0 1px 0 #fff;font-variant-numeric:tabular-nums}
   .data{color:#5a6370;font-weight:700;text-transform:capitalize}
   .centro{display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center}
@@ -75,7 +75,7 @@
   .dica{margin:10px 2px 0;color:#4c5563;font-size:.95rem;line-height:1.45;text-align:center}
   @media (prefers-reduced-motion:reduce){.placa::after{animation:none}}
 
-  .busca-google{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+  .busca-google{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1}
   .busca-google input{
     flex:1;min-width:0;border:1px solid rgba(90,100,115,.45);border-radius:999px;
     padding:14px 18px;font:inherit;font-size:1rem;color:#23272e;background:#fff;
