@@ -74,6 +74,16 @@
             box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px rgba(30,38,50,.4)}
   .dica{margin:10px 2px 0;color:#4c5563;font-size:.95rem;line-height:1.45;text-align:center}
   @media (prefers-reduced-motion:reduce){.placa::after{animation:none}}
+
+  .busca-google{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+  .busca-google input{
+    flex:1;min-width:0;border:1px solid rgba(90,100,115,.45);border-radius:999px;
+    padding:14px 18px;font:inherit;font-size:1rem;color:#23272e;background:#fff;
+    box-shadow:inset 0 2px 6px rgba(70,80,95,.25);outline:none}
+  .busca-google input:focus{border-color:#4285f4;box-shadow:0 0 0 3px rgba(66,133,244,.3)}
+  .busca-google button{flex:0 0 auto;border-radius:999px;padding:14px 20px}
+  .g{font-weight:900}.g .b{color:#4285f4}.g .r{color:#ea4335}
+  .g .y{color:#fbbc05}.g .v{color:#34a853}
 </style>
 </head>
 <body>
@@ -83,6 +93,11 @@
     <i class="rebite r1"></i><i class="rebite r2"></i><i class="rebite r3"></i><i class="rebite r4"></i>
     <h1>Alumínio</h1>
     <p class="sub">Interface metálica · feita no Termux</p>
+    <form class="busca-google" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
+      
+      <input type="search" name="q" placeholder="Pesquisar no Google" aria-label="Pesquisar no Google na web" autocomplete="off" enterkeyhint="search">
+      <button type="submit" aria-label="Buscar na web"><span class="g"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="v">l</span><span class="r">e</span></span></button>
+    </form>
   </section>
 
   <!-- bloco 2 de 3 -->
@@ -97,11 +112,22 @@
       <span class="chip" id="bateria">bateria: —</span>
       <span class="chip" id="modo">navegador</span>
     </div>
+    <form class="busca-google" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
+      <input type="hidden" name="tbm" value="nws">
+      <input type="search" name="q" placeholder="Pesquisar notícias no Google" aria-label="Pesquisar no Google notícias" autocomplete="off" enterkeyhint="search">
+      <button type="submit" aria-label="Buscar notícias"><span class="g"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="v">l</span><span class="r">e</span></span></button>
+    </form>
   </section>
 
   <!-- bloco 3 de 3 -->
   <section class="placa">
     <i class="rebite r1"></i><i class="rebite r2"></i><i class="rebite r3"></i><i class="rebite r4"></i>
+    
+    <form class="busca-google" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
+      <input type="hidden" name="tbm" value="isch">
+      <input type="search" name="q" placeholder="Pesquisar imagens no Google" aria-label="Pesquisar no Google imagens" autocomplete="off" enterkeyhint="search">
+      <button type="submit" aria-label="Buscar imagens"><span class="g"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="v">l</span><span class="r">e</span></span></button>
+    </form>
     <div class="botoes">
       <button id="instalar" type="button">Adicionar à tela inicial</button>
       <button id="vibrar" type="button">Testar toque</button>
