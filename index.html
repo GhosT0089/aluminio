@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#c9ced6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Alumínio">
 <title>Alumínio</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,162 +14,171 @@
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%}
-  body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#23272e;
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#23272e;
     background:linear-gradient(160deg,#e8ebef,#c9ced6 45%,#aeb6c2);
-    /* respeita os espacos do navegador do telefone (barras superior/inferior) */
     padding:env(safe-area-inset-top) env(safe-area-inset-right)
-            env(safe-area-inset-bottom) env(safe-area-inset-left);
-  }
-  /* layout 3x1: tres blocos empilhados ocupando a tela util do navegador */
-  .app{
-    height:100dvh;max-width:560px;margin:0 auto;padding:12px;
-    display:grid;grid-template-rows:auto 1fr auto;gap:10px;
-  }
-  .placa{
-    position:relative;border-radius:22px;padding:16px;overflow:hidden;
+            env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .app{height:100dvh;max-width:560px;margin:0 auto;padding:10px;
+    display:grid;grid-template-rows:auto 1fr auto;gap:10px;overflow:hidden}
+  .placa{position:relative;border-radius:22px;padding:14px 16px;overflow:hidden;
     background:linear-gradient(145deg,#f4f6f8,#ccd2da 55%,#b7bfca);
     border:1px solid rgba(255,255,255,.75);
-    box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(70,80,95,.35),
-               0 12px 28px rgba(50,60,75,.28);
-  }
-  .placa::before{ /* escovado do aluminio */
-    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-    background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 2px,transparent 2px 5px);
-  }
-  .placa::after{ /* brilho que atravessa */
-    content:"";position:absolute;top:-40%;bottom:-40%;width:38%;left:-50%;pointer-events:none;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
-    transform:skewX(-18deg);animation:brilho 5.5s ease-in-out infinite;
-  }
-  @keyframes brilho{0%,55%{left:-50%}85%,100%{left:115%}}
-  .rebite{position:absolute;width:11px;height:11px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#fff,#9aa4b2 60%,#6d7787);
-    box-shadow:inset 0 -1px 2px rgba(0,0,0,.35)}
-  .r1{top:10px;left:10px}.r2{top:10px;right:10px}.r3{bottom:10px;left:10px}.r4{bottom:10px;right:10px}
-  h1{margin:0;font-size:2.1rem;letter-spacing:.14em;text-transform:uppercase;
-     color:#3a414c;text-shadow:0 1px 0 #fff}
-  .sub{margin:4px 0 0;color:#5a6370;font-weight:600}
-  .relogio{font-size:2.7rem;font-weight:800;letter-spacing:.04em;color:#2c333e;
-           text-shadow:0 1px 0 #fff;font-variant-numeric:tabular-nums}
-  .data{color:#5a6370;font-weight:700;text-transform:capitalize}
-  .centro{display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center}
-  .status{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-  .chip{padding:8px 14px;border-radius:999px;font-weight:800;font-size:.92rem;
-        background:linear-gradient(180deg,#eef1f4,#c3cad4);
-        box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(50,60,75,.25)}
-  .botoes{display:grid;grid-template-columns:1fr;gap:12px}
-  button{
-    appearance:none;border:0;cursor:pointer;border-radius:18px;padding:18px;
-    font:inherit;font-weight:900;font-size:1.08rem;color:#23272e;
-    background:linear-gradient(180deg,#f7f9fb,#c9d0da);
-    box-shadow:inset 0 1px 0 #fff,inset 0 -3px 7px rgba(70,80,95,.35),
-               0 8px 18px rgba(50,60,75,.28);
-    transition:transform .12s ease,box-shadow .12s ease;
-  }
-  button:active{transform:translateY(2px) scale(.99);
-    box-shadow:inset 0 2px 8px rgba(70,80,95,.45)}
-  #instalar{background:linear-gradient(180deg,#3d4654,#232a35);color:#f2f5f8;
-            box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px rgba(30,38,50,.4)}
-  .dica{margin:10px 2px 0;color:#4c5563;font-size:.95rem;line-height:1.45;text-align:center}
-  @media (prefers-reduced-motion:reduce){.placa::after{animation:none}}
+    box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(70,80,95,.35),0 12px 28px rgba(50,60,75,.28)}
+  .placa::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 2px,transparent 2px 5px)}
+  h1{margin:0;font-size:1.55rem;letter-spacing:.14em;text-transform:uppercase;color:#3a414c;text-shadow:0 1px 0 #fff}
+  .sub{margin:2px 0 8px;color:#5a6370;font-weight:600;font-size:.9rem}
+  h2{margin:0 0 8px;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:#3a414c}
 
-  .busca-google{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1}
-  .busca-google input{
-    flex:1;min-width:0;border:1px solid rgba(90,100,115,.45);border-radius:999px;
-    padding:14px 18px;font:inherit;font-size:1rem;color:#23272e;background:#fff;
+  /* ===== VERDE: carrossel de links estilo Netflix ===== */
+  .trilho{display:flex;gap:12px;overflow-x:auto;padding:10px 4px 14px;scroll-snap-type:x mandatory;
+    scrollbar-width:none;position:relative;z-index:1}
+  .trilho::-webkit-scrollbar{display:none}
+  .cartao{flex:0 0 104px;scroll-snap-align:start;text-decoration:none;color:#fff;border-radius:16px;
+    padding:14px 10px 12px;text-align:center;position:relative;overflow:hidden;
+    box-shadow:0 10px 22px rgba(20,26,36,.4);transition:transform .25s ease,box-shadow .25s ease;
+    animation:entra .7s ease both}
+  .cartao:active,.cartao:hover{transform:scale(1.09) translateY(-4px);z-index:2;
+    box-shadow:0 18px 34px rgba(20,26,36,.55)}
+  .cartao img{width:52px;height:52px;border-radius:14px;background:#fff;padding:6px;object-fit:contain;
+    box-shadow:0 6px 14px rgba(0,0,0,.35)}
+  .cartao b{display:block;margin-top:9px;font-size:.92rem;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .cartao small{opacity:.88;font-weight:700}
+  @keyframes entra{from{opacity:0;transform:translateX(46px) scale(.92)}to{opacity:1;transform:none}}
+  .cat{margin:2px 0 0;font-weight:900;color:#454e5b;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase}
+
+  /* ===== AMARELO: destaques estilo Edge ===== */
+  .amarelo{display:flex;flex-direction:column;min-height:0}
+  .topo-amarelo{display:flex;align-items:baseline;justify-content:space-between;gap:10px;position:relative;z-index:1}
+  .relogio{font-size:1.9rem;font-weight:800;color:#2c333e;text-shadow:0 1px 0 #fff;font-variant-numeric:tabular-nums}
+  .data{color:#5a6370;font-weight:700;font-size:.85rem;text-transform:capitalize;text-align:right}
+  .destaques{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;overflow-y:auto;
+    padding:2px 2px 8px;position:relative;z-index:1;scrollbar-width:none}
+  .destaques::-webkit-scrollbar{display:none}
+  .destaque{text-decoration:none;color:#17202b;border-radius:16px;overflow:hidden;background:#fff;
+    box-shadow:0 8px 20px rgba(50,60,75,.28);animation:sobe .65s ease both;
+    transition:transform .22s ease,box-shadow .22s ease}
+  .destaque:active,.destaque:hover{transform:translateY(-4px) scale(1.02);
+    box-shadow:0 16px 30px rgba(50,60,75,.4)}
+  .destaque .foto{height:74px;display:grid;place-items:center;font-size:2rem;color:#fff;
+    text-shadow:0 2px 8px rgba(0,0,0,.45)}
+  .destaque .txt{padding:10px 12px 12px}
+  .destaque small{font-weight:900;color:#0f6cbd;text-transform:uppercase;letter-spacing:.05em}
+  .destaque b{display:block;margin-top:3px;line-height:1.25}
+  @keyframes sobe{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+  /* buscas + botoes */
+  .busca-google{display:flex;gap:8px;margin-top:10px;position:relative;z-index:1}
+  .busca-google input{flex:1;min-width:0;border:1px solid rgba(90,100,115,.45);border-radius:999px;
+    padding:12px 16px;font:inherit;color:#23272e;background:#fff;
     box-shadow:inset 0 2px 6px rgba(70,80,95,.25);outline:none}
   .busca-google input:focus{border-color:#4285f4;box-shadow:0 0 0 3px rgba(66,133,244,.3)}
-  .busca-google button{flex:0 0 auto;border-radius:999px;padding:14px 20px}
-  .g{font-weight:900}.g .b{color:#4285f4}.g .r{color:#ea4335}
-  .g .y{color:#fbbc05}.g .v{color:#34a853}
+  button{appearance:none;border:0;cursor:pointer;border-radius:999px;padding:12px 18px;
+    font:inherit;font-weight:900;color:#23272e;background:linear-gradient(180deg,#f7f9fb,#c9d0da);
+    box-shadow:inset 0 1px 0 #fff,inset 0 -3px 7px rgba(70,80,95,.35),0 8px 18px rgba(50,60,75,.28);
+    transition:transform .12s ease}
+  button:active{transform:translateY(2px) scale(.99)}
+  .g .b{color:#4285f4}.g .r{color:#ea4335}.g .y{color:#fbbc05}.g .v{color:#34a853}
+  /* ===== VERMELHO: adicionar a tela inicial ===== */
+  #instalar{width:100%;margin-top:12px;padding:18px;border-radius:18px;font-size:1.08rem;
+    background:linear-gradient(180deg,#3d4654,#232a35);color:#f2f5f8;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px rgba(30,38,50,.4);
+    animation:pulsa 2.6s ease-in-out infinite}
+  @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+  .dica{margin:8px 2px 0;color:#4c5563;font-size:.9rem;line-height:1.4;text-align:center}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="app" aria-label="Projeto Alumínio">
-  <!-- bloco 1 de 3 -->
-  <section class="placa">
-    <i class="rebite r1"></i><i class="rebite r2"></i><i class="rebite r3"></i><i class="rebite r4"></i>
+
+  <!-- VERDE: links em carrossel animado estilo Netflix -->
+  <section class="placa" aria-label="Links">
     <h1>Alumínio</h1>
-    <p class="sub">Interface metálica · feita no Termux</p>
-    <form class="busca-google" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
-      
-      <input type="search" name="q" placeholder="Pesquisar no Google" aria-label="Pesquisar no Google na web" autocomplete="off" enterkeyhint="search">
-      <button type="submit" aria-label="Buscar na web"><span class="g"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="v">l</span><span class="r">e</span></span></button>
-    </form>
+    <p class="sub">Notícias · entretenimento · vídeos · redes sociais</p>
+    <p class="cat">▶ Deslize para ver mais</p>
+    <div class="trilho" id="trilho"></div>
   </section>
 
-  <!-- bloco 2 de 3 -->
-  <section class="placa centro">
-    <i class="rebite r1"></i><i class="rebite r2"></i><i class="rebite r3"></i><i class="rebite r4"></i>
-    <div>
-      <div class="relogio" id="relogio">--:--:--</div>
+  <!-- AMARELO: destaques estilo Edge -->
+  <section class="placa amarelo" aria-label="Destaques">
+    <div class="topo-amarelo">
+      <div class="relogio" id="relogio">--:--</div>
       <div class="data" id="data">carregando…</div>
     </div>
-    <div class="status">
-      <span class="chip" id="rede">rede: —</span>
-      <span class="chip" id="bateria">bateria: —</span>
-      <span class="chip" id="modo">navegador</span>
-    </div>
+    <h2>Destaques para você</h2>
+    <div class="destaques" id="destaques"></div>
     <form class="busca-google" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
       <input type="hidden" name="tbm" value="nws">
-      <input type="search" name="q" placeholder="Pesquisar notícias no Google" aria-label="Pesquisar no Google notícias" autocomplete="off" enterkeyhint="search">
-      <button type="submit" aria-label="Buscar notícias"><span class="g"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="v">l</span><span class="r">e</span></span></button>
+      <input type="search" name="q" placeholder="Pesquisar notícias no Google" aria-label="Pesquisar notícias no Google" autocomplete="off" enterkeyhint="search">
+      <button type="submit"><span class="g"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="v">l</span><span class="r">e</span></span></button>
     </form>
   </section>
 
-  <!-- bloco 3 de 3 -->
-  <section class="placa">
-    <i class="rebite r1"></i><i class="rebite r2"></i><i class="rebite r3"></i><i class="rebite r4"></i>
-    
-    <form class="busca-google" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
+  <!-- VERMELHO: adicionar a tela inicial -->
+  <section class="placa" aria-label="Instalar">
+    <form class="busca-google" style="margin-top:0" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
       <input type="hidden" name="tbm" value="isch">
-      <input type="search" name="q" placeholder="Pesquisar imagens no Google" aria-label="Pesquisar no Google imagens" autocomplete="off" enterkeyhint="search">
-      <button type="submit" aria-label="Buscar imagens"><span class="g"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="v">l</span><span class="r">e</span></span></button>
+      <input type="search" name="q" placeholder="Pesquisar imagens no Google" aria-label="Pesquisar imagens no Google" autocomplete="off" enterkeyhint="search">
+      <button type="submit"><span class="g"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="v">l</span><span class="r">e</span></span></button>
     </form>
-    <div class="botoes">
-      <button id="instalar" type="button">Adicionar à tela inicial</button>
-      <button id="vibrar" type="button">Testar toque</button>
-    </div>
-    <p class="dica" id="dica">Toque em “Adicionar à tela inicial” para instalar o Alumínio
-    como aplicativo. Se o botão não abrir a instalação, use o menu do navegador
-    (⋮) e escolha “Adicionar à tela inicial”.</p>
+    <button id="instalar" type="button">Adicionar à tela inicial</button>
+    <p class="dica" id="dica">Instale o Alumínio como aplicativo na tela inicial.</p>
   </section>
 </main>
 
 <script>
-  var relogio=document.getElementById('relogio'), data=document.getElementById('data');
+  var LINKS = [
+    ["G1","Notícias","https://g1.globo.com","g1.globo.com","linear-gradient(150deg,#e42313,#8f0f04)"],
+    ["UOL","Notícias","https://www.uol.com.br","uol.com.br","linear-gradient(150deg,#f7b500,#c77400)"],
+    ["CNN Brasil","Notícias","https://www.cnnbrasil.com.br","cnnbrasil.com.br","linear-gradient(150deg,#cc0000,#5c0000)"],
+    ["BBC","Notícias","https://www.bbc.com/portuguese","bbc.com","linear-gradient(150deg,#b80000,#333)"],
+    ["YouTube","Vídeos","https://www.youtube.com","youtube.com","linear-gradient(150deg,#ff0033,#7a0018)"],
+    ["Netflix","Vídeos","https://www.netflix.com","netflix.com","linear-gradient(150deg,#e50914,#141414)"],
+    ["Twitch","Vídeos","https://www.twitch.tv","twitch.tv","linear-gradient(150deg,#9146ff,#3b1470)"],
+    ["Spotify","Música","https://open.spotify.com","spotify.com","linear-gradient(150deg,#1db954,#0b3d20)"],
+    ["Instagram","Social","https://www.instagram.com","instagram.com","linear-gradient(150deg,#feda75,#d62976 55%,#4f5bd5)"],
+    ["Facebook","Social","https://www.facebook.com","facebook.com","linear-gradient(150deg,#1877f2,#0a3d80)"],
+    ["X","Social","https://x.com","x.com","linear-gradient(150deg,#444,#000)"],
+    ["TikTok","Social","https://www.tiktok.com","tiktok.com","linear-gradient(150deg,#25f4ee,#161823 55%,#fe2c55)"],
+    ["WhatsApp","Social","https://web.whatsapp.com","whatsapp.com","linear-gradient(150deg,#25d366,#075e54)"],
+    ["Telegram","Social","https://web.telegram.org","telegram.org","linear-gradient(150deg,#2aabee,#14557a)"],
+    ["GitHub","Código","https://github.com","github.com","linear-gradient(150deg,#57606a,#161b22)"],
+    ["OLX","Compras","https://www.olx.com.br","olx.com.br","linear-gradient(150deg,#6e0ad6,#2d0459)"]
+  ];
+  document.getElementById('trilho').innerHTML = LINKS.map(function(l,i){
+    return '<a class="cartao" style="background:'+l[4]+';animation-delay:'+(i*0.06)+'s" href="'+l[2]+'" target="_blank" rel="noopener">'
+      + '<img alt="Logo '+l[0]+'" loading="lazy" src="https://www.google.com/s2/favicons?domain='+l[3]+'&sz=128">'
+      + '<b>'+l[0]+'</b><small>'+l[1]+'</small></a>';
+  }).join('');
+
+  var DESTAQUES = [
+    ["Brasil","📰","Principais notícias do Brasil agora","https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRFZxYUdjU0FtdHZHQUFQAQ?hl=pt-BR&gl=BR&ceid=BR:pt-419","linear-gradient(140deg,#009c3b,#002776)"],
+    ["Uberlândia","🏙️","O que está acontecendo em Uberlândia","https://www.google.com/search?tbm=nws&q=Uberl%C3%A2ndia","linear-gradient(140deg,#0f6cbd,#083a66)"],
+    ["Economia","💰","Dólar, ouro e petróleo hoje","https://www.google.com/search?tbm=nws&q=d%C3%B3lar+ouro+petr%C3%B3leo+hoje","linear-gradient(140deg,#b8860b,#5c4300)"],
+    ["Esporte","⚽","Futebol: jogos e resultados","https://www.google.com/search?tbm=nws&q=futebol+hoje","linear-gradient(140deg,#0a7a42,#04331b)"],
+    ["Tecnologia","🤖","Inteligência artificial e tecnologia","https://www.google.com/search?tbm=nws&q=intelig%C3%AAncia+artificial","linear-gradient(140deg,#6d28d9,#2a0a5e)"],
+    ["Mundo","🌎","EUA, Rússia e China em destaque","https://www.google.com/search?tbm=nws&q=EUA+R%C3%BAssia+China","linear-gradient(140deg,#b91c1c,#450a0a)"]
+  ];
+  document.getElementById('destaques').innerHTML = DESTAQUES.map(function(d,i){
+    return '<a class="destaque" style="animation-delay:'+(i*0.09)+'s" href="'+d[3]+'" target="_blank" rel="noopener">'
+      + '<div class="foto" style="background:'+d[4]+'">'+d[1]+'</div>'
+      + '<div class="txt"><small>'+d[0]+'</small><b>'+d[2]+'</b></div></a>';
+  }).join('');
+
   function tick(){
-    var agora=new Date();
-    relogio.textContent=agora.toLocaleTimeString('pt-BR');
-    data.textContent=agora.toLocaleDateString('pt-BR',
-      {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    var a=new Date();
+    document.getElementById('relogio').textContent =
+      a.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('data').textContent =
+      a.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   }
-  tick(); setInterval(tick,1000);
-
-  function rede(){
-    document.getElementById('rede').textContent =
-      'rede: ' + (navigator.onLine ? 'online' : 'offline');
-  }
-  rede(); addEventListener('online',rede); addEventListener('offline',rede);
-
-  if (navigator.getBattery) navigator.getBattery().then(function(b){
-    function mostrar(){
-      document.getElementById('bateria').textContent =
-        'bateria: ' + Math.round(b.level*100) + '%' + (b.charging ? ' ⚡' : '');
-    }
-    mostrar(); b.addEventListener('levelchange',mostrar);
-    b.addEventListener('chargingchange',mostrar);
-  });
-
-  var instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  if (instalado) document.getElementById('modo').textContent='tela inicial ✓';
+  tick(); setInterval(tick,20000);
 
   var promptInstalar=null;
   addEventListener('beforeinstallprompt',function(e){
     e.preventDefault(); promptInstalar=e;
-    document.getElementById('dica').textContent=
-      'Pronto para instalar: toque em “Adicionar à tela inicial”.';
+    document.getElementById('dica').textContent='Pronto para instalar: toque no botão acima.';
   });
   document.getElementById('instalar').addEventListener('click',function(){
     if (promptInstalar){
@@ -186,10 +194,6 @@
       if (navigator.vibrate) navigator.vibrate(30);
     }
   });
-  document.getElementById('vibrar').addEventListener('click',function(){
-    if (navigator.vibrate) navigator.vibrate([40,60,40]);
-  });
-
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
